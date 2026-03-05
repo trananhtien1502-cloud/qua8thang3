@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quà tặng 8/3</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #fce4ec; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Màn hình khóa --- */
+        #lock-screen {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background: #eee;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        .pin-dots {
+            font-size: 24px;
+            letter-spacing: 10px;
+            color: #ff4081;
+            margin-bottom: 20px;
+            height: 30px;
+            font-weight: bold;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .key {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            background: #fce4ec;
+            color: #ff4081;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .key:active { transform: scale(0.9); background: #f8bbd0; }
+
+        /* --- Màn hình Menu Quà Tặng --- */
+        #content-screen {
+            display: none;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .menu-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .menu-item:hover {
+            transform: scale(1.02);
+            border-color: #ff4081;
+        }
+
+        .menu-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-icon { font-size: 24px; }
+        .menu-label { 
+            color: #d81b60; 
+            font-weight: bold; 
+            font-size: 1.1rem;
+        }
+
+        /* --- Các section nội dung riêng --- */
+        .detail-screen {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: slideUp 0.5s ease;
+            position: relative;
+        }
+
+        .back-btn {
+            background: #fce4ec;
+            color: #ff4081;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .hidden { display: none !important; }
+
+        .content-img {
+            width: 100%;
+            border-radius: 15px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen">
+        <img src="c:\Users\phatl\Downloads\qua.html\th1.jpg" class="profile-pic" alt="User">
+        <div class="pin-dots" id="dots">_ _ _ _</div>
+        <div class="keypad">
+            <button class="key" onclick="press(1)">1</button>
+            <button class="key" onclick="press(2)">2</button>
+            <button class="key" onclick="press(3)">3</button>
+            <button class="key" onclick="press(4)">4</button>
+            <button class="key" onclick="press(5)">5</button>
+            <button class="key" onclick="press(6)">6</button>
+            <button class="key" onclick="press(7)">7</button>
+            <button class="key" onclick="press(8)">8</button>
+            <button class="key" onclick="press(9)">9</button>
+            <button class="key" style="visibility:hidden"></button>
+            <button class="key" onclick="press(0)">0</button>
+            <button class="key" onclick="clearPin()">×</button>
+        </div>
+    </div>
+
+    <div id="content-screen">
+        <div id="menu-list" class="menu-container">
+            <h2 style="color: #d81b60; margin-bottom: 20px;">Quà tặng cho em ❤️</h2>
+            
+            <div class="menu-item" onclick="openSection('music')">
+                <div class="menu-info">
+                    <span class="menu-icon">🎵</span>
+                    <span class="menu-label">Music</span>
+                </div>
+                <span>💖</span>
+            </div>
+
+            <div class="menu-item" onclick="openSection('letter')">
+                <div class="menu-info">
+                    <span class="menu-icon">💌</span>
+                    <span class="menu-label">Letter</span>
+                </div>
+                <span>💖</span>
+            </div>
+
+            <div class="menu-item" onclick="openSection('image')">
+                <div class="menu-info">
+                    <span class="menu-icon">🖼️</span>
+                    <span class="menu-label">Image</span>
+                </div>
+                <span>💖</span>
+            </div>
+
+            <div class="menu-item" onclick="openSection('gift')">
+                <div class="menu-info">
+                    <span class="menu-icon">🎁</span>
+                    <span class="menu-label">Gift</span>
+                </div>
+                <span>💖</span>
+            </div>
+        </div>
+
+        <div id="detail-area">
+            <div id="sec-music" class="detail-screen">
+                <button class="back-btn" onclick="goBack()">← Quay lại</button>
+                <h3 style="color: #d81b60;">Giai điệu tặng em</h3>
+                <p>🎶 Đang phát bài hát yêu thích của đôi mình...</p>
+                </div>
+
+            <div id="sec-letter" class="detail-screen">
+                <button class="back-btn" onclick="goBack()">← Quay lại</button>
+                <h3 style="color: #d81b60;">Thư gửi người thương</h3>
+                <p style="text-align: left; line-height: 1.6;">
+                    Chúc em một ngày 8/3 tràn đầy niềm vui và hạnh phúc. 
+                    Cảm ơn em đã luôn ở bên cạnh anh...
+                </p>
+            </div>
+
+            <div id="sec-image" class="detail-screen">
+                <button class="back-btn" onclick="goBack()">← Quay lại</button>
+                <h3 style="color: #d81b60;">Khoảnh khắc của chúng ta</h3>
+                <img src="https://via.placeholder.com/300x200" class="content-img" alt="Gallery">
+                <p>Mỗi bức ảnh là một kỷ niệm đẹp.</p>
+            </div>
+
+            <div id="sec-gift" class="detail-screen">
+                <button class="back-btn" onclick="goBack()">← Quay lại</button>
+                <h3 style="color: #d81b60;">Món quà bí mật</h3>
+                <p>🎉 Chúc mừng em nhận được một cái ôm thật lớn!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPin = "";
+        const correctPin = "0105"; 
+
+        function press(num) {
+            if (currentPin.length < 4) {
+                currentPin += num;
+                updateDots();
+            }
+            
+            if (currentPin.length === 4) {
+                setTimeout(() => {
+                    if (currentPin === correctPin) {
+                        unlock();
+                    } else {
+                        alert("Sai mã PIN rồi nè!");
+                        clearPin();
+                    }
+                }, 300);
+            }
+        }
+
+        function updateDots() {
+            let dots = "";
+            for (let i = 0; i < 4; i++) {
+                dots += i < currentPin.length ? "● " : "_ ";
+            }
+            document.getElementById("dots").innerText = dots;
+        }
+
+        function clearPin() {
+            currentPin = "";
+            updateDots();
+        }
+
+        function unlock() {
+            document.getElementById("lock-screen").classList.add("hidden");
+            document.getElementById("content-screen").style.display = "block";
+        }
+
+        // HÀM ĐIỀU KHIỂN MENU THƯ MỤC
+        function openSection(id) {
+            // Ẩn menu chính
+            document.getElementById('menu-list').classList.add('hidden');
+            
+            // Ẩn tất cả các màn hình chi tiết trước
+            const screens = document.querySelectorAll('.detail-screen');
+            screens.forEach(s => s.style.display = 'none');
+            
+            // Hiện đúng màn hình chi tiết được chọn
+            document.getElementById('sec-' + id).style.display = 'block';
+        }
+
+        function goBack() {
+            // Ẩn các màn hình chi tiết
+            const screens = document.querySelectorAll('.detail-screen');
+            screens.forEach(s => s.style.display = 'none');
+            
+            // Hiện lại menu chính
+            document.getElementById('menu-list').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
